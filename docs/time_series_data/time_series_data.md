@@ -53,6 +53,12 @@ The following examples are provided:
 
 [Example 2 – Single file with multiple time series](examples/Example2_LR_Mendon_AA_SourceID_1_QC_0_Year_2022.csv): Use this format when you want to include multiple time series within the same table in a single file. The time series may be of any length in the file, but consider that your table may be sparsely populated if your time series do not begin and end at the same time. Values for each time series should be included in a separate column in the data table. All data columns should share the same timestamps.
 
+#### Distinguishing measured zeros, qualified values, and absent observations
+
+For a regularly sampled series, document the expected interval and compare the source timestamps with that schedule before calculating coverage. Keep measurement qualifiers in a separate column, and describe the codes in the metadata. If a derived file adds rows for unobserved times, mark those values using the documented [missing data convention](../data_publication_guidance.md#use-consistent-missing-data-labels-nodata-values) and make it clear which rows were added.
+
+In this [worked example using NOAA GHCN-Daily station observations from Auburn, Alabama](https://spreadsheettoapp.ai/case-studies/noaa-precipitation-coverage#auburn-lesson), August 1 has a recorded zero, August 13 has a zero qualified by the trace flag `T`, and August 6 has no precipitation row. The published extract preserves the values and qualifier. Comparing it with the August 2025 calendar shows 23 of 31 dates with a precipitation row, including 11 recorded zeros and one trace.
+
 ### Option 2: SQLite Database
 
 SQLite provides an alternative to CSV files for sharing time series data in HydroShare. SQLite is a serverless, file-based, relational database that is free, open, cross platform, and has several great tools for working with data stored in SQLite format. SQLite provides the ability to create relational tables and store multiple time series datasets within a single file that can be queried to “slice and dice” the data using Structured Query Language (SQL).
